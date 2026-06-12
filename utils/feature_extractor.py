@@ -1,5 +1,3 @@
-# utils/feature_extractor.py
-
 import librosa
 import numpy as np
 

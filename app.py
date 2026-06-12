@@ -16,7 +16,6 @@ os.makedirs(
 def home():
     return render_template("index.html")
 
-
 @app.route("/analyze", methods=["POST"])
 def analyze():
 
