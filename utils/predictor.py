@@ -28,7 +28,6 @@ def predict_voice(audio_path):
         verdict = "HUMAN VOICE"
 
     else:
-
         confidence = min(
             99,
             confidence + 10
