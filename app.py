@@ -1,8 +1,4 @@
-from flask import Flask
-from flask import render_template
-from flask import request
-from flask import jsonify
-
+from flask import Flask, render_template, request, jsonify
 import os
 
 from utils.predictor import predict_voice
@@ -20,21 +16,35 @@ os.makedirs(
 def home():
     return render_template("index.html")
 
+
 @app.route("/analyze", methods=["POST"])
 def analyze():
 
+    if "audio" not in request.files:
+        return jsonify({
+            "error": "No audio file uploaded"
+        })
+
     audio = request.files["audio"]
 
-    path = os.path.join(
+    if audio.filename == "":
+        return jsonify({
+            "error": "No file selected"
+        })
+
+    filepath = os.path.join(
         UPLOAD_FOLDER,
         audio.filename
     )
 
-    audio.save(path)
+    audio.save(filepath)
 
-    result = predict_voice(path)
+    result = predict_voice(filepath)
 
     return jsonify(result)
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        debug=True
+    )

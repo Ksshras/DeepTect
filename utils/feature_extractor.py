@@ -1,3 +1,5 @@
+# utils/feature_extractor.py
+
 import librosa
 import numpy as np
 
@@ -5,23 +7,53 @@ def extract_features(audio_path):
 
     y, sr = librosa.load(audio_path, sr=16000)
 
-    mfcc = librosa.feature.mfcc(
-        y=y,
-        sr=sr,
-        n_mfcc=13
+    mfcc = np.mean(
+        librosa.feature.mfcc(
+            y=y,
+            sr=sr,
+            n_mfcc=20
+        ),
+        axis=1
     )
-    zcr = librosa.feature.zero_crossing_rate(y)
 
-    spectral_centroid = librosa.feature.spectral_centroid(
-        y=y,
-        sr=sr
+    chroma = np.mean(
+        librosa.feature.chroma_stft(
+            y=y,
+            sr=sr
+        ),
+        axis=1
     )
-    spectral_flatness = librosa.feature.spectral_flatness(y=y)
+
+    mel = np.mean(
+        librosa.feature.melspectrogram(
+            y=y,
+            sr=sr
+        ),
+        axis=1
+    )
+
+    zcr = np.mean(
+        librosa.feature.zero_crossing_rate(y)
+    )
+
+    centroid = np.mean(
+        librosa.feature.spectral_centroid(
+            y=y,
+            sr=sr
+        )
+    )
+
+    flatness = np.mean(
+        librosa.feature.spectral_flatness(y=y)
+    )
 
     features = np.hstack([
-        np.mean(mfcc, axis=1),
-        np.mean(zcr),
-        np.mean(spectral_centroid),
-        np.mean(spectral_flatness)
+        mfcc,
+        chroma,
+        mel[:20],
+        zcr,
+        centroid,
+        flatness
     ])
+
     return features
