@@ -1,36 +1,77 @@
-async function runAnalysis(){
+document
+.getElementById("audioUpload")
+.addEventListener(
+    "change",
+    function(){
 
-    let file =
-    document.getElementById(
-        "audioUpload"
-    ).files[0];
+        if(this.files.length){
 
-    let formData =
-    new FormData();
+            document
+            .getElementById("fileName")
+            .innerText =
+            this.files[0].name;
+        }
+    }
+);
+
+async function runAnalysis() {
+
+    const fileInput =
+        document.getElementById("audioUpload");
+
+    if (!fileInput.files.length) {
+
+        alert(
+            "Please upload an audio file"
+        );
+
+        return;
+    }
+
+    const formData =
+        new FormData();
 
     formData.append(
         "audio",
-        file
+        fileInput.files[0]
     );
 
-    let response =
-    await fetch(
-        "/analyze",
-        {
-            method:"POST",
-            body:formData
-        }
-    );
+    document
+        .getElementById("verdict")
+        .innerText =
+        "Analyzing...";
 
-    let data =
-    await response.json();
+    try {
 
-    document.getElementById(
-        "result"
-    ).innerHTML =
+        const response =
+            await fetch(
+                "/analyze",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
 
-    `
-    <h1>${data.verdict}</h1>
-    <h2>${data.confidence}%</h2>
-    `;
+        const data =
+            await response.json();
+
+        document
+            .getElementById("verdict")
+            .innerText =
+            data.verdict;
+
+        document
+            .getElementById("confidence")
+            .innerText =
+            data.confidence + "%";
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "Analysis Failed"
+        );
+    }
 }

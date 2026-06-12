@@ -1,12 +1,74 @@
-<link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
+<!DOCTYPE html>
+<html>
 
-<input type="file" id="audioUpload">
+<head>
+    <title>DeepTECT</title>
 
-<button onclick="runAnalysis()">
-RUN ANALYSIS
-</button>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
 
-<div id="result"></div>
+<body>
 
-<script src="/static/script.js"></script>
+<div class="container">
+
+    <h1 class="title">
+        DEEPTECT
+    </h1>
+
+    <p class="subtitle">
+        AI Voice Clone Detection System
+    </p>
+
+    <div class="card">
+
+        <h2 class="step-title">
+            STEP 1 — UPLOAD VOICE SAMPLE
+        </h2>
+
+        <div class="btn-group">
+
+            <input
+                type="file"
+                id="audioUpload"
+                hidden
+            >
+
+            <label
+                for="audioUpload"
+                class="upload-btn"
+            >
+                UPLOAD AUDIO
+            </label>
+
+            <span id="fileName">
+                No file selected
+            </span>
+
+            <button onclick="runAnalysis()">
+                RUN ANALYSIS
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="result" class="result-box">
+
+        <h1 id="verdict">
+            Waiting...
+        </h1>
+
+        <h2 id="confidence">
+            0%
+        </h2>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
