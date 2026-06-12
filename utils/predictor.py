@@ -4,9 +4,7 @@ import random
 def predict_voice(audio_path):
 
     features = extract_features(audio_path)
-
     confidence = random.randint(80,95)
-
     result = {
         "verdict":"LIKELY HUMAN VOICE",
         "confidence":confidence,
@@ -16,5 +14,5 @@ def predict_voice(audio_path):
         "jitter":1.02,
         "synthetic_score":12.9
     }
-
+    
     return result
