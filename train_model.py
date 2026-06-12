@@ -13,28 +13,24 @@ real_folder = "dataset/real"
 fake_folder = "dataset/fake"
 
 for file in os.listdir(real_folder):
-
     path = os.path.join(real_folder, file)
 
     try:
         features = extract_features(path)
 
         X.append(features)
-
         y.append(0)
 
     except:
         pass
 
 for file in os.listdir(fake_folder):
-
     path = os.path.join(fake_folder, file)
 
     try:
         features = extract_features(path)
 
         X.append(features)
-
         y.append(1)
 
     except:
