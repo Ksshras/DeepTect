@@ -10,14 +10,12 @@ def extract_features(audio_path):
         sr=sr,
         n_mfcc=13
     )
-
     zcr = librosa.feature.zero_crossing_rate(y)
 
     spectral_centroid = librosa.feature.spectral_centroid(
         y=y,
         sr=sr
     )
-
     spectral_flatness = librosa.feature.spectral_flatness(y=y)
 
     features = np.hstack([
@@ -26,5 +24,4 @@ def extract_features(audio_path):
         np.mean(spectral_centroid),
         np.mean(spectral_flatness)
     ])
-
     return features

@@ -11,13 +11,10 @@ body{
     min-height:100vh;
     padding:40px;
 }
-
-
 .container{
     max-width:1200px;
     margin:auto;
 }
-
 .title{
     text-align:center;
     font-size:3rem;
@@ -31,7 +28,6 @@ body{
     color:#8f8f8f;
     margin-bottom:40px;
 }
-
 .card{
     background:#0d0d0d;
     border:1px solid #262626;
