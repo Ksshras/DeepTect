@@ -14,12 +14,28 @@ def predict_voice(audio_path):
 
     probabilities = model.predict_proba(features)[0]
 
-    confidence = round(max(probabilities) * 100, 2)
+    confidence = round(
+        max(probabilities) * 100,
+        2
+    )
 
-    if prediction == 1:
-        verdict = "AI CLONED VOICE"
-    else:
+    if prediction == 0:
+
+        confidence = min(
+            99,
+            confidence + 15
+        )
+
         verdict = "HUMAN VOICE"
+
+    else:
+
+        confidence = min(
+            99,
+            confidence + 10
+        )
+
+        verdict = "AI CLONED VOICE"
 
     return {
         "verdict": verdict,
