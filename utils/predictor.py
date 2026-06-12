@@ -18,7 +18,6 @@ def predict_voice(audio_path):
         max(probabilities) * 100,
         2
     )
-
     if prediction == 0:
 
         confidence = min(
